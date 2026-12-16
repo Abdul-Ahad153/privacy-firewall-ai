@@ -164,7 +164,3 @@ examples/      minimal client script
 - Per-tenant redaction policies instead of one global ruleset
 - A tighter DATE detector, since relative-time words are the entire false-positive story right now
 - Rate limiting and basic auth before this touches anything that isn't a demo
-
-## License
-
-MIT
