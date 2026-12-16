@@ -1,0 +1,25 @@
+# Render Blueprint — deploys the API on the free tier.
+# In Render: New + -> Blueprint -> connect this repo. Render reads this file.
+#
+# Notes for the free tier:
+#   * Service sleeps after ~15 min idle; first request after that cold-starts
+#     in ~30-60s. Fine for a portfolio demo.
+#   * The disk is ephemeral, so the SQLite audit log resets on redeploy/spin-down.
+#     That's expected here — the demo is stateless by design.
+services:
+  - type: web
+    name: privacy-firewall-ai
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      # Optional LLM layer stays off unless you add a key in the Render dashboard:
+      # - key: LLM_API_KEY
+      #   sync: false
